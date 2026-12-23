@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Philippe Iffot Mpay</title>
+<meta name="claude:search" content="Portfolio d'un étudiant en génie informatique à l'Université Laval : projets en systèmes embarqués, FPGA, électronique, logiciel, analyse de données et web, compétences, parcours et contact. La page s'ouvre sur un casse-briques jouable, puis montre des vidéos et captures de chaque projet sur de grands aplats bleu cobalt et blanc. Aussi appelé site personnel ou CV en ligne.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1330);--ink:light-dark(#11163a,#eef0ff);--soft:light-dark(#4b5178,#b4badf);--blue:#2440dc;--line:light-dark(#d5d9f0,#2c3568);--pale:light-dark(#e9ecff,#182052);--link:light-dark(#2440dc,#a9b7ff);--red:#e82020}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}.in{max-width:1200px;margin:auto}
+h1,h2,h3{font-stretch:115%;font-weight:750;line-height:1.05;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,50px)}h3{font-size:clamp(25px,3vw,36px)}
+p{margin:0;max-width:66ch}a{color:var(--link)}img,video,canvas{display:block;max-width:100%}
+:focus-visible{outline:3px solid #ffd83a;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--blue);color:#fff;padding:20px max(5vw,18px) clamp(40px,5vw,72px)}
+nav{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;margin-bottom:clamp(24px,4vw,56px)}
+nav a{color:#fff;text-decoration:none;padding:10px 0;min-height:44px}nav a:hover{text-decoration:underline}
+nav b{margin-right:auto;font-stretch:115%}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(36px,5vw,60px)}
+.hero p{margin-top:20px;font-size:19px;max-width:44ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.cta a,.play button{font:600 17px Archivo,Arial,sans-serif;min-height:48px;padding:11px 22px;border-radius:6px;text-decoration:none;border:2px solid #fff;color:#fff;background:none;cursor:pointer}
+.cta a:first-child{background:#fff;color:var(--blue)}
+.play canvas{width:100%;height:auto;background:#080b1c;border-radius:6px;touch-action:pan-y;cursor:pointer}
+.play div{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:14px}
+.play small{flex:1 1 260px;font-size:15px;line-height:1.4}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero"><div class="in">
+<nav aria-label="Sections"><b>Philippe Iffot Mpay</b><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></nav>
+<div class="top">
+<div>
+<h1>Je conçois des systèmes, du circuit au logiciel</h1>
+<p>Étudiant en génie informatique à l’Université Laval, à Québec. Je travaille sur les systèmes embarqués, l’électronique et le développement logiciel.</p>
+<p>Je cherche un stage ou un emploi étudiant dans ces domaines.</p>
+<div class="cta"><a href="#projets">Voir les projets</a><a href="#contact">Me contacter</a></div>
+</div>
+<div class="play">
+<canvas id="jeu" width="640" height="480" tabindex="0" aria-label="Casse-briques jouable. Déplacez la raquette avec la souris, le doigt ou les flèches gauche et droite."></canvas>
+<div><button id="go" type="button">Jouer</button><small>Recréation web du casse-briques que mon équipe a réalisé en VHDL sur FPGA. Sur la vraie carte, c’est une caméra qui déplace la raquette.</small></div>
+</div>
+</div>
+</div></header>
+
+<style>
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.proj>div>*+*{margin-top:16px}
+.meta{color:var(--soft);font-size:16px}
+.proj ul{padding-left:1.1em;margin-bottom:0}.proj li{margin-top:8px}
+.role{background:var(--pale);padding:16px 18px;border-radius:6px}
+.tech{font-size:16px;color:var(--soft)}
+figure{margin:0}figure>img,figure>video{width:100%;height:auto;border-radius:6px}
+figcaption{font-size:15px;color:var(--soft);margin-top:10px}
+#projets h2{margin-bottom:14px}#projets .lead{margin-bottom:clamp(36px,5vw,64px);font-size:19px}
+.tint{background:var(--pale)}.tint .role{background:var(--bg)}
+.flip>:first-child{order:2}
+.narrow{max-width:500px;justify-self:center;width:100%}
+.chain{list-style:none;padding:0!important;margin:0;display:grid;gap:6px}
+.chain li{margin:0!important;padding:13px 16px;border-radius:6px;background:var(--blue);color:#fff;display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between}
+.chain li span{font-size:15px}.chain li.moi{background:var(--red)}
+.nums{display:flex;flex-wrap:wrap;gap:14px 36px;margin-top:22px!important}
+.nums b{display:block;font-size:34px;line-height:1.1;font-stretch:115%}
+@media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr)}.flip>:first-child{order:0}}
+</style>
+<main>
+<section class="band" id="projets"><div class="in">
+<h2>Projets</h2>
+<p class="lead">Des projets universitaires menés jusqu’à un résultat qui fonctionne, suivis de mes projets personnels.</p>
+<div class="proj">
+<div>
+<h3>Car Racer, une course à deux joueurs sur microcontrôleur</h3>
+<p class="meta">Automne 2026, équipe de deux</p>
+<p>Un jeu de course en C sur une carte STM32F429, avec FreeRTOS. Un joueur conduit au joystick, l’autre au clavier matriciel, sur un écran partagé.</p>
+<ul>
+<li>Cinq tâches FreeRTOS organisées en producteurs et consommateur, avec files de messages, mutex et sémaphores.</li>
+<li>Double tampon d’image en SDRAM, envoyé à l’écran par DMA pour garder l’affichage fluide.</li>
+<li>Une voix numérisée « Ready, Go » jouée sur un simple buzzer, grâce à un signal PWM rapide.</li>
+<li>Schéma du circuit externe réalisé sous KiCad.</li>
+</ul>
+<p class="tech">C, FreeRTOS, STM32, DMA, SPI, ADC, PWM, KiCad</p>
+</div>
+<figure class="narrow"><video src="car-racer.mp4" poster="car-racer.jpg" controls muted playsinline loop preload="none" aria-label="Partie de Car Racer jouée sur la carte STM32"></video><figcaption>Une partie complète, du décompte à l’écran de fin.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band tint"><div class="in proj flip">
+<div>
+<h3>Casse-briques HDMI contrôlé par caméra</h3>
+<p class="meta">Automne 2026, équipe de quatre</p>
+<p>Un jeu vidéo entièrement matériel sur FPGA Zynq (Zybo Z7-20). Un objet coloré, repéré dans l’image de la caméra, déplace la raquette. Le processeur ARM n’est pas utilisé.</p>
+<p class="role"><strong>Ma part : le rendu graphique.</strong> Le module dessine le jeu par-dessus l’image de la caméra, pixel par pixel et sans mémoire d’image, avec un pipeline de deux cycles.</p>
+<p class="tech">VHDL, Vivado, FPGA, HDMI, traitement vidéo</p>
+</div>
+<div>
+<ol class="chain" aria-label="Chaîne de traitement vidéo">
+<li><b>Entrée HDMI</b><span>image de la caméra</span></li>
+<li><b>Détection</b><span>position de l’objet coloré</span></li>
+<li><b>Moteur de jeu</b><span>balle, briques, collisions, score</span></li>
+<li class="moi"><b>Rendu graphique</b><span>ma part</span></li>
+<li><b>Sortie HDMI</b><span>jeu superposé à la caméra</span></li>
+</ol>
+<div class="nums"><div><b>3 %</b>des LUT de la puce</div><div><b>0</b>bloc de mémoire BRAM</div><div><b>60</b>briques, 3 vies</div></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in proj">
+<div>
+<h3>Contrôleur de ventilateur de refroidissement</h3>
+<p class="meta">Hiver 2026, équipe de deux</p>
+<p>Un montage Arduino qui mesure la température et ajuste seul la vitesse d’un ventilateur de 12 V, avec affichage et alarme.</p>
+<ul>
+<li>Sous 25 °C, le ventilateur est arrêté. De 25 à 50 °C, sa tension monte de 4 à 12 V. Au-delà de 70 °C, l’alarme sonne.</li>
+<li>Commande du moteur par MOSFET et PWM à 31 kHz, une fréquence inaudible.</li>
+<li>Problèmes trouvés aux essais : bruit du PWM sur le capteur, réduit en l’éloignant et en ajoutant un condensateur ; MOSFET mal saturé à 5 V, à remplacer par un modèle à niveau logique.</li>
+</ul>
+<p class="tech">Arduino, électronique de puissance, capteur LM35, MOSFET, PWM</p>
+</div>
+<figure class="narrow"><video src="ventilateur.mp4" poster="ventilateur.jpg" controls muted playsinline loop preload="none" aria-label="Essai du contrôleur de ventilateur, chauffé au sèche-cheveux"></video><figcaption>Essai en laboratoire : un sèche-cheveux chauffe le capteur.</figcaption></figure>
+</div></section>
+
+<section class="band tint"><div class="in proj flip">
+<div>
+<h3>Cozy Floor, planificateur de plancher chauffant</h3>
+<p class="meta">Automne 2025, projet d’équipe</p>
+<p>Une application de bureau pour dessiner une pièce, y placer les meubles et tracer le fil chauffant en respectant les distances de sécurité.</p>
+<div class="role"><strong>Ma part, entre autres :</strong><ul>
+<li>annuler et rétablir ;</li>
+<li>zoom sans limite ;</li>
+<li>sauvegarde, chargement et export en PNG ;</li>
+<li>zones interdites et zones tampons ;</li>
+<li>tests unitaires.</li></ul></div>
+<p class="tech">Java 21, Swing, Maven, JUnit, Git</p>
+</div>
+<figure><img src="cozy-floor.jpg" width="1120" height="640" alt="Plan d’une salle de bain dans Cozy Floor : bain, toilette, douche, armoire et fil chauffant rouge"><figcaption>Une salle de bain d’exemple dans l’application.</figcaption></figure>
+</div></section>
+
+<section class="band"><div class="in proj">
+<div>
+<h3>BâtiBloc, planificateur de murs en blocs</h3>
+<p class="meta">Hiver 2026, projet en équipe auquel j’ai apporté mon aide</p>
+<p>Une application de bureau qui part du plan PDF d’un bâtiment et calcule la pose des blocs de construction.</p>
+<ul>
+<li>Import d’un plan PDF : chaque page devient une vue que l’on peut rogner et mettre à l’échelle.</li>
+<li>Dessin des zones de blocs, d’armature et d’ouverture directement sur le plan.</li>
+<li>Pose simulée des blocs, avec découpes et linteaux au-dessus des portes et fenêtres.</li>
+<li>Nombre de blocs, coût, export en PNG et mesures en pieds et pouces.</li>
+</ul>
+<p class="tech">Java 21, Swing, PDFBox, Maven, JUnit, Git</p>
+</div>
+<figure><img src="batibloc.jpg" width="781" height="728" alt="BâtiBloc : façade d’une maison couverte de blocs, avec porte et fenêtres repérées"><figcaption>Une façade d’exemple : 245 blocs calculés par l’application.</figcaption></figure>
+</div>
+<div class="in shots">
+<figure><img src="batibloc-app.jpg" width="1440" height="836" alt="Fenêtre complète de BâtiBloc : plan à gauche, outils de dessin et messages à droite"><figcaption>L’application complète : le plan, les outils de dessin et les messages.</figcaption></figure>
+<figure><img src="batibloc-details.jpg" width="640" height="436" alt="Onglet Détails : 197 blocs complets, 48 coupés, 98,5 % d’efficacité"><figcaption>Le bilan : blocs complets, blocs coupés, retailles réutilisées et pertes.</figcaption></figure>
+</div>
+<style>.shots{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);gap:28px clamp(20px,3vw,40px);margin-top:clamp(32px,4vw,56px)}@media(max-width:860px){.shots{grid-template-columns:minmax(0,1fr)}}</style></section>
+
+<style>
+.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.boards svg{display:block;width:100%;height:auto}.boards b{display:block;margin-top:10px}.boards span{font-size:15px;color:var(--soft)}
+</style>
+<section class="band tint"><div class="in proj flip">
+<div>
+<h3>Joueur automatique de Quixo</h3>
+<p class="meta">Projet universitaire</p>
+<p>Un programme qui joue seul au Quixo, un jeu de plateau où il faut aligner cinq cubes. À chaque tour :</p>
+<ul>
+<li>il liste tous les coups permis et simule chacun sur une copie du plateau ;</li>
+<li>il joue le coup gagnant s’il existe ;</li>
+<li>sinon, il cherche à bloquer celui de l’adversaire ;</li>
+<li>sinon, il choisit un coup au hasard.</li>
+</ul>
+<p class="tech">Python, programmation orientée objet, simulation de coups</p>
+</div>
+<figure><div class="boards"><div><svg viewBox="0 0 280 280" aria-hidden="true"><rect width="280" height="280" rx="14" fill="#6b3f1d"/><rect x="12" y="15" width="48" height="48" rx="6" fill="#a8743f"/><rect x="12" y="12" width="48" height="47" rx="6" fill="#efcf9f"/><path d="M25 24.5l22 22m0-22l-22 22" stroke="#3a1f0b" stroke-width="6" stroke-linecap="round"/><rect x="64" y="15" width="48" height="48" rx="6" fill="#a8743f"/><rect x="64" y="12" width="48" height="47" rx="6" fill="#efcf9f"/><path d="M77 24.5l22 22m0-22l-22 22" stroke="#3a1f0b" stroke-width="6" stroke-linecap="round"/><rect x="116" y="15" width="48" height="48" rx="6" fill="#a8743f"/><rect x="116" y="12" width="48" height="47" rx="6" fill="#efcf9f"/><path d="M129 24.5l22 22m0-22l-22 22" stroke="#3a1f0b" stroke-width="6" stroke-linecap="round"/><rect x="168" y="15" width="48" height="48" rx="6" fill="#a8743f"/><rect x="168" y="12" width="48" height="47" rx="6" fill="#efcf9f"/><path d="M181 24.5l22 22m0-22l-22 22" stroke="#3a1f0b" stroke-width="6" stroke-linecap="round"/><rect x="220" y="15" width="48" height="48" rx="6" fill="#a8743f"/><rect x="220" y="12" width="48" height="47" rx="6" fill="#efcf9f"/><circle cx="244" cy="35.5" r="11.5" fill="none" stroke="#3a1f0b" stroke-width="6"/><rect x="12" y="67" width="48" height="48" rx="6" fill="#a8743f"/><rect x="12" y="64" width="48" height="47" rx="6" fill="#efcf9f"/><circle cx="36" cy="87.5" r="11.5" fill="none" stroke="#3a1f0b" stroke-width="6"/><rect x="64" y="67" width="48" height="48" rx="6" fill="#a8743f"/><rect x="64" y="64" width="48" height="47" rx="6" fill="#efcf9f"/><rect x="116" y="67" width="48" height="48" rx="6" fill="#a8743f"/><rect x="116" y="64" width="48" height="47" rx="6" fill="#efcf9f"/><circle cx="140" cy="87.5" r="11.5" fill="none" stroke="#3a1f0b" stroke-width="6"/><rect x="168" y="67" width="48" height="48" rx="6" fill="#a8743f"/><rect x="168" y="64" width="48" height="47" rx="6" fill="#efcf9f"/><rect x="220" y="67" width="48" height="48" rx="6" fill="#a8743f"/><rect x="220" y="64" width="48" height="47" rx="6" fill="#efcf9f"/><circle cx="244" cy="87.5" r="11.5" fill="none" stroke="#3a1f0b" stroke-width="6"/><rect x="12" y="119" width="48" height="48" rx="6" fill="#a8743f"/><rect x="12" y="116" width="48" height="47" rx="6" fill="#efcf9f"/><path d="M25 128.5l22 22m0-22l-22 22" stroke="#3a1f0b" stroke-width="6" stroke-linecap="round"/><rect x="64" y="119" width="48" height="48" rx="6" fill="#a8743f"/><rect x="64" y="116" width="48" height="47" rx="6" fill="#efcf9f"/><rect x="116" y="119" width="48" height="48" rx="6" fill="#a8743f"/><rect x="116" y="116" width="48" height="47" rx="6" fill="#efcf9f"/><rect x="168" y="119" width="48" height="48" rx="6" fill="#a8743f"/><rect x="168" y="116" width="48" height="47" rx="6" fill="#efcf9f"/><rect x="220" y="119" width="48" height="48" rx="6" fill="#a8743f"/><rect x="220" y="116" width="48" height="47" rx="6" fill="#efcf9f"/><circle cx="244" cy="139.5" r="11.5" fill="none" stroke="#3a1f0b" stroke-width="6"/><rect x="12" y="171" width="48" height="48" rx="6" fill="#a8743f"/><rect x="12" y="168" width="48" height="47" rx="6" fill="#efcf9f"/><path d="M25 180.5l22 22m0-22l-22 22" stroke="#3a1f0b" stroke-width="6" stroke-linecap="round"/><rect x="64" y="171" width="48" height="48" rx="6" fill="#a8743f"/><rect x="64" y="168" width="48" height="47" rx="6" fill="#efcf9f"/><rect x="116" y="171" width="48" height="48" rx="6" fill="#a8743f"/><rect x="116" y="168" width="48" height="47" rx="6" fill="#efcf9f"/><rect x="168" y="171" width="48" height="48" rx="6" fill="#a8743f"/><rect x="168" y="168" width="48" height="47" rx="6" fill="#efcf9f"/><rect x="220" y="171" width="48" height="48" rx="6" fill="#a8743f"/><rect x="220" y="168" width="48" height="47" rx="6" fill="#efcf9f"/><circle cx="244" cy="191.5" r="11.5" fill="none" stroke="#3a1f0b" stroke-width="6"/><rect x="12" y="223" width="48" height="48" rx="6" fill="#a8743f"/><rect x="12" y="220" width="48" height="47" rx="6" fill="#efcf9f"/><circle cx="36" cy="243.5" r="11.5" fill="none" stroke="#3a1f0b" stroke-width="6"/><rect x="64" y="223" width="48" height="48" rx="6" fill="#a8743f"/><rect x="64" y="220" width="48" height="47" rx="6" fill="#efcf9f"/><circle cx="88" cy="243.5" r="11.5" fill="none" stroke="#3a1f0b" stroke-width="6"/><rect x="116" y="223" width="48" height="48" rx="6" fill="#a8743f"/><rect x="116" y="220" width="48" height="47" rx="6" fill="#efcf9f"/><rect x="168" y="223" width="48" height="48" rx="6" fill="#a8743f"/><rect x="168" y="220" width="48" height="47" rx="6" fill="#efcf9f"/><path d="M181 232.5l22 22m0-22l-22 22" stroke="#3a1f0b" stroke-width="6" stroke-linecap="round"/><rect x="220" y="223" width="48" height="48" rx="6" fill="#a8743f"/><rect x="220" y="220" width="48" height="47" rx="6" fill="#ffd83a"/><path d="M233 232.5l22 22m0-22l-22 22" stroke="#3a1f0b" stroke-width="6" stroke-linecap="round"/></svg><b>Avant</b><span>X prend le cube du coin en bas à droite</span></div><div><svg viewBox="0 0 280 280" aria-hidden="true"><rect width="280" height="280" rx="14" fill="#6b3f1d"/><rect x="12" y="15" width="48" height="48" rx="6" fill="#a8743f"/><rect x="12" y="12" width="48" height="47" rx="6" fill="#ffd83a"/><path d="M25 24.5l22 22m0-22l-22 22" stroke="#3a1f0b" stroke-width="6" stroke-linecap="round"/><rect x="64" y="15" width="48" height="48" rx="6" fill="#a8743f"/><rect x="64" y="12" width="48" height="47" rx="6" fill="#ffd83a"/><path d="M77 24.5l22 22m0-22l-22 22" stroke="#3a1f0b" stroke-width="6" stroke-linecap="round"/><rect x="116" y="15" width="48" height="48" rx="6" fill="#a8743f"/><rect x="116" y="12" width="48" height="47" rx="6" fill="#ffd83a"/><path d="M129 24.5l22 22m0-22l-22 22" stroke="#3a1f0b" stroke-width="6" stroke-linecap="round"/><rect x="168" y="15" width="48" height="48" rx="6" fill="#a8743f"/><rect x="168" y="12" width="48" height="47" rx="6" fill="#ffd83a"/><path d="M181 24.5l22 22m0-22l-22 22" stroke="#3a1f0b" stroke-width="6" stroke-linecap="round"/><rect x="220" y="15" width="48" height="48" rx="6" fill="#a8743f"/><rect x="220" y="12" width="48" height="47" rx="6" fill="#ffd83a"/><path d="M233 24.5l22 22m0-22l-22 22" stroke="#3a1f0b" stroke-width="6" stroke-linecap="round"/><rect x="12" y="67" width="48" height="48" rx="6" fill="#a8743f"/><rect x="12" y="64" width="48" height="47" rx="6" fill="#efcf9f"/><circle cx="36" cy="87.5" r="11.5" fill="none" stroke="#3a1f0b" stroke-width="6"/><rect x="64" y="67" width="48" height="48" rx="6" fill="#a8743f"/><rect x="64" y="64" width="48" height="47" rx="6" fill="#efcf9f"/><rect x="116" y="67" width="48" height="48" rx="6" fill="#a8743f"/><rect x="116" y="64" width="48" height="47" rx="6" fill="#efcf9f"/><circle cx="140" cy="87.5" r="11.5" fill="none" stroke="#3a1f0b" stroke-width="6"/><rect x="168" y="67" width="48" height="48" rx="6" fill="#a8743f"/><rect x="168" y="64" width="48" height="47" rx="6" fill="#efcf9f"/><rect x="220" y="67" width="48" height="48" rx="6" fill="#a8743f"/><rect x="220" y="64" width="48" height="47" rx="6" fill="#efcf9f"/><circle cx="244" cy="87.5" r="11.5" fill="none" stroke="#3a1f0b" stroke-width="6"/><rect x="12" y="119" width="48" height="48" rx="6" fill="#a8743f"/><rect x="12" y="116" width="48" height="47" rx="6" fill="#efcf9f"/><path d="M25 128.5l22 22m0-22l-22 22" stroke="#3a1f0b" stroke-width="6" stroke-linecap="round"/><rect x="64" y="119" width="48" height="48" rx="6" fill="#a8743f"/><rect x="64" y="116" width="48" height="47" rx="6" fill="#efcf9f"/><rect x="116" y="119" width="48" height="48" rx="6" fill="#a8743f"/><rect x="116" y="116" width="48" height="47" rx="6" fill="#efcf9f"/><rect x="168" y="119" width="48" height="48" rx="6" fill="#a8743f"/><rect x="168" y="116" width="48" height="47" rx="6" fill="#efcf9f"/><rect x="220" y="119" width="48" height="48" rx="6" fill="#a8743f"/><rect x="220" y="116" width="48" height="47" rx="6" fill="#efcf9f"/><circle cx="244" cy="139.5" r="11.5" fill="none" stroke="#3a1f0b" stroke-width="6"/><rect x="12" y="171" width="48" height="48" rx="6" fill="#a8743f"/><rect x="12" y="168" width="48" height="47" rx="6" fill="#efcf9f"/><path d="M25 180.5l22 22m0-22l-22 22" stroke="#3a1f0b" stroke-width="6" stroke-linecap="round"/><rect x="64" y="171" width="48" height="48" rx="6" fill="#a8743f"/><rect x="64" y="168" width="48" height="47" rx="6" fill="#efcf9f"/><rect x="116" y="171" width="48" height="48" rx="6" fill="#a8743f"/><rect x="116" y="168" width="48" height="47" rx="6" fill="#efcf9f"/><rect x="168" y="171" width="48" height="48" rx="6" fill="#a8743f"/><rect x="168" y="168" width="48" height="47" rx="6" fill="#efcf9f"/><rect x="220" y="171" width="48" height="48" rx="6" fill="#a8743f"/><rect x="220" y="168" width="48" height="47" rx="6" fill="#efcf9f"/><circle cx="244" cy="191.5" r="11.5" fill="none" stroke="#3a1f0b" stroke-width="6"/><rect x="12" y="223" width="48" height="48" rx="6" fill="#a8743f"/><rect x="12" y="220" width="48" height="47" rx="6" fill="#efcf9f"/><circle cx="36" cy="243.5" r="11.5" fill="none" stroke="#3a1f0b" stroke-width="6"/><rect x="64" y="223" width="48" height="48" rx="6" fill="#a8743f"/><rect x="64" y="220" width="48" height="47" rx="6" fill="#efcf9f"/><circle cx="88" cy="243.5" r="11.5" fill="none" stroke="#3a1f0b" stroke-width="6"/><rect x="116" y="223" width="48" height="48" rx="6" fill="#a8743f"/><rect x="116" y="220" width="48" height="47" rx="6" fill="#efcf9f"/><rect x="168" y="223" width="48" height="48" rx="6" fill="#a8743f"/><rect x="168" y="220" width="48" height="47" rx="6" fill="#efcf9f"/><path d="M181 232.5l22 22m0-22l-22 22" stroke="#3a1f0b" stroke-width="6" stroke-linecap="round"/><rect x="220" y="223" width="48" height="48" rx="6" fill="#a8743f"/><rect x="220" y="220" width="48" height="47" rx="6" fill="#efcf9f"/><circle cx="244" cy="243.5" r="11.5" fill="none" stroke="#3a1f0b" stroke-width="6"/></svg><b>Après</b><span>Il le replace en haut : cinq X alignés</span></div></div><figcaption>Fin d’une partie jouée par le programme contre lui-même. Plateau redessiné pour cette page.</figcaption></figure>
+</div></section>
+
+<style>
+.deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(28px,5vw,72px);margin-top:36px}
+.deux h3{font-size:25px;margin:22px 0 10px}.deux .tech{margin-top:10px}
+.pic{background:var(--pale);border-radius:6px;height:360px;display:grid;place-items:center;padding:14px;overflow:hidden}
+.pic svg{width:100%;height:100%}.pic text{fill:var(--ink);font:16px Archivo,Arial,sans-serif}.pic rect{fill:var(--pale)}
+.term{background:#11163a;color:#eef0ff;place-items:center start;padding:20px 24px}.term pre{margin:0;font:15px/1.5 Consolas,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.term b{color:#ffd83a}
+@media(max-width:860px){.deux{grid-template-columns:minmax(0,1fr)}.pic{height:auto;min-height:250px}}
+</style>
+<section class="band"><div class="in">
+<h2>Algorithmes et structures de données</h2>
+<div class="deux">
+<div><div class="pic"><svg viewBox="0 0 560 350" role="img" aria-label="Réseau de six routeurs. Le trajet le plus rapide, de Québec à New York en passant par Montréal et Ottawa, prend 35 millisecondes."><path d="M330 70L400 290" stroke="var(--soft)" stroke-width="2.5" stroke-dasharray="7 6"/><rect x="346.0" y="166.0" width="38" height="28" rx="6" fill="var(--bg)"/><text x="365.0" y="186.0" text-anchor="middle" font-weight="700">20</text><path d="M150 290L400 290" stroke="var(--soft)" stroke-width="2.5" stroke-dasharray="7 6"/><rect x="256.0" y="276.0" width="38" height="28" rx="6" fill="var(--bg)"/><text x="275.0" y="296.0" text-anchor="middle" font-weight="700">25</text><path d="M70 60L200 130" stroke="var(--red)" stroke-width="7"/><rect x="116.0" y="81.0" width="38" height="28" rx="6" fill="var(--bg)"/><text x="135.0" y="101.0" text-anchor="middle" font-weight="700">1</text><path d="M200 130L330 70" stroke="var(--red)" stroke-width="7"/><rect x="246.0" y="86.0" width="38" height="28" rx="6" fill="var(--bg)"/><text x="265.0" y="106.0" text-anchor="middle" font-weight="700">18</text><path d="M330 70L480 150" stroke="var(--red)" stroke-width="7"/><rect x="386.0" y="96.0" width="38" height="28" rx="6" fill="var(--bg)"/><text x="405.0" y="116.0" text-anchor="middle" font-weight="700">6</text><path d="M480 150L400 290" stroke="var(--red)" stroke-width="7"/><rect x="421.0" y="206.0" width="38" height="28" rx="6" fill="var(--bg)"/><text x="440.0" y="226.0" text-anchor="middle" font-weight="700">10</text><circle cx="70" cy="60" r="13" fill="var(--red)"/><text x="70" y="38" text-anchor="middle" font-weight="600">Québec (départ)</text><circle cx="200" cy="130" r="13" fill="var(--red)"/><text x="200" y="164" text-anchor="middle" font-weight="600">Québec (U. Laval)</text><circle cx="330" cy="70" r="13" fill="var(--red)"/><text x="330" y="48" text-anchor="middle" font-weight="600">Montréal</text><circle cx="480" cy="150" r="13" fill="var(--red)"/><text x="480" y="126" text-anchor="middle" font-weight="600">Ottawa</text><circle cx="400" cy="290" r="13" fill="var(--red)"/><text x="400" y="324" text-anchor="middle" font-weight="600">New York (arrivée)</text><circle cx="150" cy="290" r="13" fill="var(--soft)"/><text x="150" y="324" text-anchor="middle" font-weight="600">Cleveland</text></svg></div><h3>Réseau IP</h3><p>Des routeurs modélisés en graphe pondéré. Dijkstra trouve ici le trajet de 35 ms par Ottawa, plus rapide que le lien direct Montréal–New York (39 ms). Le programme repère aussi les routeurs critiques, et j’ai comparé Dijkstra à Bellman-Ford, Floyd-Warshall et Johnson.</p><p class="tech">C++, CMake, travail individuel</p></div>
+<div><div class="pic term"><pre>Entrez un texte en anglais : <b>freind</b>
+Le mot 'freind' n'existe pas dans le dictionnaire.
+Veuillez choisir une des suggestions suivantes :
+1. friend
+2. brain
+3. caffeine
+4. creed
+5. drink
+Votre choix : <b>1</b>
+La phrase en francais est :
+<b>ami</b></pre></div><h3>Dictionnaire anglais-français</h3><p>Près de 3&nbsp;000 mots rangés dans un arbre AVL, qui se rééquilibre à chaque ajout ou retrait. Un mot mal écrit déclenche jusqu’à cinq suggestions, classées par ressemblance.</p><p class="tech">C++, arbre AVL, travail individuel</p></div>
+</div>
+</div></section>
+
+<style>
+.now{background:var(--red);color:#fff}.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(28px,5vw,72px);align-items:center;margin-top:32px}
+.now{background:light-dark(#cf1717,#b81414)}.now p+p{margin-top:12px}.now h3{font-size:24px;margin:30px 0 10px}.now figcaption{color:#fff}
+.bars{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.bars li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:2px 12px;align-items:center}.bars li b{grid-row:span 2}
+.bar{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.2}.bar i{height:12px;width:calc(var(--w)*.8);background:#fff;border-radius:2px;flex:none}.ref i{background:#ff9c94}
+.btn{display:inline-block;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;padding:12px 22px;border-radius:6px}
+@media(max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="band now"><div class="in">
+<h2>En cours : Football Edge, analyse de matchs</h2>
+<div class="duo">
+<div><p>Un projet personnel qui part des statistiques des joueurs pour décrire le style des équipes, puis estimer le déroulement d’un match : tirs, corners, fautes, cartons.</p>
+<p>Les données sont collectées par API, rangées dans PostgreSQL, puis passées dans un modèle statistique. Une interface web affiche les résultats, et chaque estimation est comparée au résultat réel.</p>
+<p>Python, PostgreSQL, SQLAlchemy, Docker, pytest</p>
+<h3>Le modèle bat la moyenne du championnat sur quatre événements sur cinq</h3>
+<p>Part de pronostics justes, sur 2&nbsp;403 matchs. En blanc, mon modèle ; en rosé, la simple moyenne du championnat. Les corners restent à améliorer.</p>
+<ul class="bars"><li><b>Fautes</b><span class="bar" style="--w:66.3%"><i></i>66 %</span><span class="bar ref" style="--w:59.8%"><i></i>60 %</span></li><li><b>Hors-jeu</b><span class="bar" style="--w:64.3%"><i></i>64 %</span><span class="bar ref" style="--w:63.0%"><i></i>63 %</span></li><li><b>Tirs</b><span class="bar" style="--w:61.6%"><i></i>62 %</span><span class="bar ref" style="--w:56.1%"><i></i>56 %</span></li><li><b>Cartons jaunes</b><span class="bar" style="--w:59.4%"><i></i>59 %</span><span class="bar ref" style="--w:55.6%"><i></i>56 %</span></li><li><b>Corners</b><span class="bar" style="--w:59.3%"><i></i>59 %</span><span class="bar ref" style="--w:60.4%"><i></i>60 %</span></li></ul></div>
+<figure><img src="football.jpg" alt="Écran Fiabilité du modèle de Football Edge : une note sur 100 par type d’événement"><figcaption>L’écran de fiabilité. Une note haute signifie que les probabilités annoncées correspondent à ce qui arrive vraiment.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band"><div class="in proj">
+<div><h3>Site web de l’église Cité de l’amour</h3><p class="meta">Projet communautaire, Québec</p><p>Le site de mon église, pour accueillir les visiteurs et informer la communauté : première visite, horaires des cultes, programmes, départements et cultes en ligne.</p><p class="tech">PHP, HTML, CSS</p><p><a class="btn" href="https://citedelamour.com/">Voir citedelamour.com</a></p></div>
+<figure><img src="eglise.jpg" width="1279" height="740" alt="Page d’accueil du site : « Là où l’amour transforme des vies »"><figcaption>La page d’accueil du site en ligne.</figcaption></figure>
+</div></section>
+</main>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,72px);margin:32px 0 0}
+.sk div{padding:18px 0;border-top:1px solid var(--line)}.sk dt{font-weight:700;font-size:19px}.sk dd{margin:4px 0 0;color:var(--soft)}
+.path{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,72px);margin-top:32px}
+.path h3{font-size:23px}.path p{margin-top:8px}
+footer{background:var(--blue);color:#fff}footer p{font-size:19px;margin-top:16px}footer a{color:#fff;font-weight:600;overflow-wrap:anywhere}
+@media(max-width:700px){.sk,.path{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band tint" id="competences"><div class="in">
+<h2>Compétences</h2>
+<dl class="sk">
+<div><dt>Programmation</dt><dd>C, C++, Python, Java, PHP, VHDL</dd></div>
+<div><dt>Systèmes embarqués</dt><dd>STM32, ARM Cortex-M, FreeRTOS, Arduino, GPIO, PWM, UART, SPI, I2C, interruptions</dd></div>
+<div><dt>Électronique et PCB</dt><dd>Altium Designer, KiCad, LTspice, conception de circuits imprimés</dd></div>
+<div><dt>Calcul et automatique</dt><dd>MATLAB, traitement du signal, systèmes de commande</dd></div>
+<div><dt>Réseaux et systèmes</dt><dd>GNS3, Wireshark, FRRouting, OSPF, IPv4, IPv6, Linux, Windows</dd></div>
+<div><dt>Outils de développement</dt><dd>Git, GitLab, CMake, Vivado, VS Code, NetBeans, Atollic TrueSTUDIO</dd></div>
+</dl>
+</div></section>
+
+<section class="band" id="parcours"><div class="in">
+<h2>Parcours</h2>
+<div class="path">
+<div><h3>Baccalauréat en génie informatique (en cours)</h3><p class="meta">Université Laval, depuis septembre 2024. Niveau&nbsp;: 3.1</p><p>Conception de systèmes matériels et logiciels&nbsp;: architecture, microprocesseurs, algorithmes, électronique, automatique et réseaux.</p></div>
+<div><h3>Stagiaire en réseaux et télécommunications</h3><p class="meta">GL Consulting, Cameroun. Deux stages, de mai à août 2022 et de mai à août 2023</p><p>Configuration de routeurs, installation d’imprimantes et de pilotes, soutien aux utilisateurs, fiches de matériel et rapports.</p></div>
+</div>
+</div></section>
+
+<footer class="band" id="contact"><div class="in">
+<h2>Me contacter</h2>
+<p>Le plus simple est de m’écrire sur LinkedIn.</p>
+<p><a href="https://www.linkedin.com/in/philippe-christian-iffot-mpay-9703a52a4">linkedin.com/in/philippe-christian-iffot-mpay-9703a52a4</a></p>
+</div></footer>
+
+<script>
+{
+const c=document.getElementById('jeu'),g=c.getContext('2d'),btn=document.getElementById('go');
+const COL=['#e82020','#f08010','#e0d820','#30d040','#3070e0','#a040e0'];
+let mur,px,b,score,vies,etat='demo',tic=0,visible=true;
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const neuf=()=>{mur=COL.map(()=>Array(10).fill(1));score=0;vies=3;px=280;service()};
+const service=()=>{b={x:px+36,y:425,vx:2,vy:-4}};
+const pas=()=>{
+  if(etat==='demo')px+=Math.max(-5,Math.min(5,b.x-36+Math.sin(tic/40)*26-px));
+  px=Math.max(0,Math.min(560,px));
+  let nx=b.x+b.vx,ny=b.y+b.vy;
+  if(nx<0||nx>632){b.vx=-b.vx;nx=b.x+b.vx}
+  if(ny<32){b.vy=-b.vy;ny=b.y+b.vy}
+  const r=Math.floor((ny+(b.vy>0?7:0)-64)/16),k=Math.floor((nx+4)/64);
+  if(r>=0&&r<6&&mur[r][k]){mur[r][k]=0;score+=10;b.vy=-b.vy;ny=b.y+b.vy}
+  if(b.vy>0&&ny+8>=440&&ny<448&&nx+8>px&&nx<px+80){
+    const o=nx+4-px;b.vy=-4;b.vx=o<16?-4:o<32?-2:o<48?(b.vx<0?-1:1):o<64?2:4;ny=432}
+  b.x=nx;b.y=ny;
+  if(ny>480){if(etat==='demo')service();else if(--vies)service();else fin('Partie terminée')}
+  if(!mur.flat().some(Boolean)){if(etat==='demo')neuf();else fin('Gagné')}
+};
+let msg='';
+const fin=m=>{etat='fin';msg=m;btn.textContent='Rejouer'};
+const dessin=()=>{
+  g.fillStyle='#080b1c';g.fillRect(0,0,640,480);
+  mur.forEach((l,r)=>l.forEach((v,k)=>{if(v){g.fillStyle=COL[r];g.fillRect(k*64+2,64+r*16+2,62,14)}}));
+  g.fillStyle='#00ffff';g.fillRect(px,440,80,8);
+  g.fillStyle='#fff';g.beginPath();g.arc(b.x+4,b.y+4,4.5,0,7);g.fill();
+  g.font='600 18px Archivo,Arial';g.textAlign='left';g.fillText('Score '+score,14,24);g.textAlign='right';g.fillText('Vies '+vies,626,24);
+  if(etat==='fin'){g.textAlign='center';g.font='700 40px Archivo,Arial';g.fillText(msg,320,300)}
+};
+let av=0,reste=0;
+const boucle=t=>{const d=Math.min(50,t-av);av=t;if(visible&&etat!=='fin'&&!(calme&&etat==='demo')){reste+=d;while(reste>=16.6){reste-=16.6;tic++;if(etat!=='fin')pas()}dessin()}requestAnimationFrame(boucle)};
+const jouer=()=>{neuf();etat='jeu';btn.textContent='Recommencer'};
+btn.addEventListener('click',()=>{jouer();c.focus({preventScroll:true})});
+c.addEventListener('click',()=>{if(etat!=='jeu')jouer()});
+c.addEventListener('pointermove',e=>{if(etat==='jeu'){const r=c.getBoundingClientRect();px=(e.clientX-r.left)/r.width*640-40}});
+c.addEventListener('keydown',e=>{const s={ArrowLeft:-28,ArrowRight:28}[e.key];if(s){e.preventDefault();if(etat==='jeu')px+=s}else if((e.key==='Enter'||e.key===' ')&&etat!=='jeu'){e.preventDefault();jouer()}});
+const vu=new IntersectionObserver(l=>{visible=l[0].isIntersecting});vu.observe(c);
+neuf();for(let i=0;i<1500;i++){tic++;pas()}dessin();requestAnimationFrame(boucle);
+}
+</script>
+</body>
+</html>
